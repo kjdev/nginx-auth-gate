@@ -194,6 +194,9 @@ The `none` algorithm and HMAC algorithms (`HS256`, `HS384`, `HS512`) are explici
 - When the JWT header contains a `kid` but **no key in the JWKS** carries that `kid`: only keys **without a `kid`** are tried as a fallback. Keys with a different `kid` are never tried (key-confusion protection).
 - When the JWT header does **not** contain a `kid`: all keys with compatible `alg` and `kty` are tried.
 
+Keys that cannot be used for signature verification (for example, a `use` other than `sig`) are not considered, including for `kid` matching.
+See [SECURITY.md](SECURITY.md) for the conditions.
+
 If no compatible key is found, or if signature verification fails with all eligible keys, verification fails.
 
 ```nginx

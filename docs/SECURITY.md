@@ -90,6 +90,11 @@ location /api {
 - `kid` matching is fail-closed: when a JWT specifies a `kid` and the JWKS contains key(s) with the same `kid`, only those keys are tried (no fallback to other keys). When the JWKS contains no key with that `kid`, fallback is limited to keys **without a `kid`**; keys with a different `kid` are never tried (key-confusion protection)
 - JWKS response size is limited to 256 KiB and key count to 64 to prevent resource exhaustion
 - Key validation: RSA minimum key length 2048 bit, EC coordinate length validation (P-256/secp256k1: 32, P-384: 48, P-521: 66), EdDSA public key length validation (Ed25519: 32, Ed448: 57)
+- The RSA exponent must be an odd value of at least 3, smaller than the modulus and no longer than 64 bits
+- Keys are selected by purpose: a key is not used if it has a `use` other than `sig`, a `key_ops` without `verify`, or a JWE `alg`. A key whose `kid` or `alg` is present but empty or not a string is not used either
+- An unused key does not count for `kid` matching, so a token naming its `kid` may be verified by a key without a `kid`. A JWKS with no usable key fails to parse
+- The whole JWKS is rejected if a key member (`n`, `e`, `x`, `y`, etc.) contains `=` padding or a character outside base64url
+- A token whose `kid` is empty or not a string is rejected
 
 Supported algorithms (whitelist approach):
 
