@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
 ### Changed
 
 - **BREAKING**: `auth_gate_jwt_verify` is stricter about the JWKS keys and JWTs it accepts. Before upgrading, check that the keys you need meet these conditions
