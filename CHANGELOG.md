@@ -5,11 +5,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING**: `auth_gate_jwt_verify` is stricter about the JWKS keys and JWTs it accepts. Before upgrading, check that the keys you need meet these conditions
+  - A key is not used if it has a `use` other than `sig`, a `key_ops` without `verify`, a JWE `alg`, or a `kid` or `alg` that is empty or not a string
+  - An unused key does not count for `kid` matching, so a token naming its `kid` may be verified by a key without a `kid`. A JWKS with no usable key fails to parse
+  - An RSA key is not used unless its exponent is an odd value of at least 3, smaller than the modulus and no longer than 64 bits
+  - The whole JWKS is rejected if a key member (`n`, `e`, `x`, `y`, etc.) contains `=` padding or a character outside base64url
+  - A token whose `kid` is empty or not a string is rejected
+
+### Fixed
+
+- JSON parse failures no longer write fragments of the input to the error log. Token parse failures are logged at the `debug` level
+- `alg`, `kid`, `crv` and `kty` values from JWTs and JWKS are escaped and truncated before being logged, preventing forged log lines
+- A failed signature verification no longer leaves entries in the OpenSSL error queue
+
 ### Dependencies
 
-- Bumped the [nxe-jwx](https://github.com/kjdev/nxe-jwx) submodule from 0.3.0 to 0.4.0
-  - Adds `nxe_jwx_jwks_verify_raw_by_kid()` (detached signature verification keyed by raw JWK `kid`); fixes it to try every key sharing a duplicate `kid` instead of only the first match
-  - auth_gate's current code paths do not call the new API, so there is no behavioral change
+- Bumped the [nxe-json](https://github.com/kjdev/nxe-json) submodule from 0.5.0 to 0.6.0
+- Bumped the [nxe-jwx](https://github.com/kjdev/nxe-jwx) submodule from 0.3.0 to 0.7.0
+- Bumped the [nxe-phase](https://github.com/kjdev/nxe-phase) submodule from 0.1.0 to 0.2.0
 
 ## [0.5.0] - 2026-09-02
 
