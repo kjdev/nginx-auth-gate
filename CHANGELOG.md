@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Dependencies
+
+- Bumped the [nxe-jwx](https://github.com/kjdev/nxe-jwx) submodule from 0.7.0 to 0.8.0
+
 ## [0.6.0] - 2026-12-29
 
 ### Changed
